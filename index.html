@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vans Express Your Canvas</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen flex flex-col justify-between selection:bg-red-600 selection:text-white">
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="skate.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="musicControls" class="music-control fixed bottom-5 right-5 z-[100] flex items-center gap-3 px-4 py-3 rounded-full text-white">
+        <button id="musicToggle" class="music-button w-8 h-8 flex items-center justify-center rounded-full" aria-label="Play music" title="Play / Pause">
+            <i id="musicIcon" class="fa-solid fa-play"></i>
+        </button>
+
+        <div class="flex flex-col">
+            <span class="text-[10px] font-black tracking-[0.18em]">VANS SOUND</span>
+            <span id="musicStatus" class="text-[9px] text-neutral-400">Tekan untuk mainkan</span>
+        </div>
+
+        <div class="h-7 w-px bg-neutral-700"></div>
+
+        <button id="muteToggle" class="music-button w-7 h-7 flex items-center justify-center" aria-label="Mute music" title="Mute / Unmute">
+            <i id="muteIcon" class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.35" class="music-range w-14" aria-label="Music volume">
+    </div>
+
+    <header class="sticky top-0 z-50 glass-panel border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+                <div class="vans-red text-white font-vans text-xl px-3 py-1 rounded shadow-lg transform -rotate-2">
+                    VANS
+                </div>
+                <span class="font-bold tracking-wider text-sm sm:text-base text-white">
+                    EXPRESS YOUR CANVAS
+                </span>
+            </div>
+
+            <div class="bg-neutral-900/90 p-1 rounded-xl border border-neutral-800 flex gap-1 text-xs sm:text-sm font-semibold">
+                <button class="px-4 py-1.5 rounded-lg bg-red-600 text-white shadow-md">
+                    <i class="fa-solid fa-image mr-1"></i>
+                    Digital Poster
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+        <section id="view-poster" class="space-y-6">
+
+            <div class="relative rounded-3xl overflow-hidden border border-neutral-800 shadow-2xl bg-neutral-900">
+                <div class="absolute inset-0 opacity-20 vans-checkerboard"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent z-10"></div>
+
+                <div class="relative z-20 grid grid-cols-1 lg:grid-cols-12 min-h-[580px] p-6 sm:p-10 lg:p-12 items-center gap-8">
+
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-red-600/20 text-red-400 border border-red-500/30 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase">
+                            <i class="fa-solid fa-bolt"></i>
+                            Digital Campaign 2026
+                        </div>
+
+                        <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white uppercase leading-none">
+                            EXPRESS YOUR
+                            <span class="font-vans text-vans-red drop-shadow-lg">CANVAS</span>
+                        </h1>
+
+                        <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+                            Terokai koleksi ikonik Vans. Klik pada hotspot interaktif di atas poster untuk melihat perincian kasut atau mencipta gaya tersendiri di Custom Studio.
+                        </p>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="openProductModal('customs')" class="vans-red hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-3 shadow-lg shadow-red-900/30">
+                                <i class="fa-solid fa-palette text-lg"></i>
+                                <span>Explore Custom Studio</span>
+                            </button>
+
+                            <button onclick="openProductModal('oldskool')" class="bg-neutral-800 hover:bg-neutral-700 text-white font-semibold px-5 py-3.5 rounded-xl border border-neutral-700 transition flex items-center gap-2">
+                                <i class="fa-solid fa-shoe-prints text-red-500"></i>
+                                <span>Explore Collection</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 relative flex justify-center items-center">
+                        <div class="relative w-full max-w-lg aspect-[4/3] rounded-2xl overflow-hidden border border-neutral-700/60 shadow-2xl bg-neutral-950 p-4">
+
+                            <img src="images/vans.png" alt="Vans Poster Banner" class="w-full h-full object-cover rounded-xl opacity-90">
+                            <div class="absolute inset-4 rounded-xl bg-black/10 pointer-events-none"></div>
+
+                            <div onclick="openProductModal('oldskool')" class="absolute top-[75%] left-[19%] -translate-x-1/2 -translate-y-1/2 cursor-pointer z-30 group/spot">
+                                <div class="relative flex items-center justify-center">
+                                    <span class="absolute w-10 h-10 bg-red-600 rounded-full hotspot-pulse opacity-75"></span>
+                                    <div class="w-7 h-7 bg-red-600 text-white rounded-full flex items-center justify-center font-bold text-xs shadow-lg border-2 border-white group-hover/spot:scale-125 transition">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </div>
+                                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 hidden group-hover/spot:flex flex-col bg-neutral-900/95 text-white text-xs rounded-xl p-3 w-48 shadow-2xl border border-neutral-700 z-50 pointer-events-none">
+                                        <span class="font-bold text-red-500">Vans Old Skool</span>
+                                        <span class="text-neutral-400 text-[10px]">Low Cut Classic - RM 279</span>
+                                        <span class="text-[10px] text-neutral-300 mt-1 italic">Klik untuk maklumat produk</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div onclick="openProductModal('sk8hi')" class="absolute top-[72%] left-[46%] -translate-x-1/2 -translate-y-1/2 cursor-pointer z-30 group/spot">
+                                <div class="relative flex items-center justify-center">
+                                    <span class="absolute w-10 h-10 bg-red-600 rounded-full hotspot-pulse opacity-75"></span>
+                                    <div class="w-7 h-7 bg-red-600 text-white rounded-full flex items-center justify-center font-bold text-xs shadow-lg border-2 border-white group-hover/spot:scale-125 transition">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </div>
+                                    <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 hidden group-hover/spot:flex flex-col bg-neutral-900/95 text-white text-xs rounded-xl p-3 w-48 shadow-2xl border border-neutral-700 z-50 pointer-events-none">
+                                        <span class="font-bold text-red-500">Vans Sk8-Hi</span>
+                                        <span class="text-neutral-400 text-[10px]">High Cut Street Legend - RM 329</span>
+                                        <span class="text-[10px] text-neutral-300 mt-1 italic">Klik untuk maklumat produk</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="absolute bottom-6 left-6 bg-neutral-900/90 border border-neutral-700 rounded-xl px-3 py-2 text-xs flex items-center gap-2 backdrop-blur">
+                                <i class="fa-solid fa-hand-pointer text-red-500 animate-bounce"></i>
+                                <span>Tekan hotspot (+) untuk interaksi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <div onclick="openProductModal('oldskool')" class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 hover:border-red-600/50 transition cursor-pointer group">
+                    <div class="aspect-video bg-neutral-950 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="images/lowcut.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Vans Old Skool Low Cut">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">Low Cut</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-white group-hover:text-red-500 transition">Vans Old Skool</h3>
+                    <p class="text-xs text-neutral-400 mt-1">Gaya rendah klasik dengan Jalur Sidestripe ikonik.</p>
+                    <div class="mt-4 flex items-center justify-between text-xs font-bold text-neutral-300">
+                        <span>RM 279.00</span>
+                        <span class="text-red-500 flex items-center gap-1">Lihat Produk <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <div onclick="openProductModal('sk8hi')" class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 hover:border-red-600/50 transition cursor-pointer group">
+                    <div class="aspect-video bg-neutral-950 rounded-xl overflow-hidden mb-4 relative">
+                        <img src="images/highcut.jpg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Vans Sk8-Hi High Cut">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">High Cut</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-white group-hover:text-red-500 transition">Vans Sk8-Hi</h3>
+                    <p class="text-xs text-neutral-400 mt-1">Reka bentuk bergaya tinggi untuk sokongan buku lali.</p>
+                    <div class="mt-4 flex items-center justify-between text-xs font-bold text-neutral-300">
+                        <span>RM 329.00</span>
+                        <span class="text-red-500 flex items-center gap-1">Lihat Produk <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <div onclick="openProductModal('customs')" class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 hover:border-red-600/50 transition cursor-pointer group">
+                    <div class="aspect-video bg-neutral-950 rounded-xl overflow-hidden mb-4 relative flex items-center justify-center vans-checkerboard">
+                        <div class="bg-neutral-900/90 p-4 rounded-xl text-center border border-neutral-700">
+                            <i class="fa-solid fa-palette text-3xl text-red-500 mb-2"></i>
+                            <span class="block text-xs font-bold text-white">Custom Studio</span>
+                        </div>
+                    </div>
+                    <h3 class="font-bold text-lg text-white group-hover:text-red-500 transition">Custom Colour Studio</h3>
+                    <p class="text-xs text-neutral-400 mt-1">Cipta kombinasi warna dan corak tersendiri secara interaktif.</p>
+                    <div class="mt-4 flex items-center justify-between text-xs font-bold text-neutral-300">
+                        <span>DIY Design</span>
+                        <span class="text-red-500 flex items-center gap-1">Buka Studio <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4">
+        <div id="modal-container" class="bg-[#121212] border border-neutral-800 w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl relative max-h-[92vh] flex flex-col">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-30 w-9 h-9 bg-neutral-800/80 hover:bg-neutral-700 text-neutral-300 hover:text-white rounded-full flex items-center justify-center transition border border-neutral-700 shadow-md">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div id="modal-content" class="flex-grow overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <footer class="border-t border-neutral-800 py-6 text-center text-xs text-neutral-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <p>&copy; 2026 Vans Interactive Campaign Proposal. Hak Cipta Terpelihara.</p>
+            <p class="text-neutral-400">Vans "Off The Wall" - Express Your Canvas</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
