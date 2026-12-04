@@ -1,6 +1,6 @@
 
-const GAMBAR_1_SK8HI = 'images/sk8hi.png';
-const GAMBAR_2_OLDSKOOL = 'images/old.png';
+const GAMBAR_1_SK8HI = 'sk8hi.png';
+const GAMBAR_2_OLDSKOOL = 'old.png';
 
 let selectedPart = 'quarter';
 let activeTab = 'color';
